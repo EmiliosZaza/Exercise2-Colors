@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Exercise 2 - Color Palette</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 30px; }
+        h1 { color: #222; }
+
+        .page-layout { display: flex; gap: 40px; }
+        .left-side { flex: 1; }
+        .right-side { width: 180px; }
+
+        .palette { display: flex; gap: 12px; margin-bottom: 20px; }
+
+        .color-box {
+            width: 60px;
+            height: 60px;
+            cursor: pointer;
+            border: 3px solid transparent;
+        }
+        .color-box:hover { border-color: #333; }
+
+        #helloWorld { font-size: 2rem; font-weight: bold; margin-top: 20px; }
+
+        h2 { color: #444; border-bottom: 1px solid #ccc; padding-bottom: 4px; }
+
+        #historyList { list-style: none; padding: 0; }
+        #historyList li { padding: 4px 0; font-size: 0.95rem; }
+    </style>
+</head>
+<body>
+
+    <h1>Exercise 2 — Color Palette</h1>
+    <p>Click a color to display "Hello World!" in that color.</p>
+
+    <div class="page-layout">
+
+        <div class="left-side">
+            <div class="palette">
+                <div class="color-box" style="background-color: blue;"      onclick="pickColor('blue')"></div>
+                <div class="color-box" style="background-color: green;"     onclick="pickColor('green')"></div>
+                <div class="color-box" style="background-color: magenta;"   onclick="pickColor('magenta')"></div>
+                <div class="color-box" style="background-color: red;"       onclick="pickColor('red')"></div>
+                <div class="color-box" style="background-color: orange;"    onclick="pickColor('orange')"></div>
+                <div class="color-box" style="background-color: purple;"    onclick="pickColor('purple')"></div>
+            </div>
+
+            <div id="helloWorld">Hello World!</div>
+        </div>
+
+        <div class="right-side">
+            <h2>Color History</h2>
+            <ul id="historyList"></ul>
+        </div>
+
+    </div>
+
+    <script>
+        function pickColor(color) {
+            document.getElementById('helloWorld').style.color = color;
+
+            var li = document.createElement('li');
+            li.textContent = color;
+            li.style.color = color;
+            document.getElementById('historyList').appendChild(li);
+        }
+    </script>
+
+</body>
+</html>
